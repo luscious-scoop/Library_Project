@@ -17,12 +17,18 @@ dialogOpenBtn.addEventListener("click", () => {
 
 let library = [];
 
-function Book(title, author, pages, status) {
-	this.id = crypto.randomUUID();
-	this.title = title;
-	this.author = author;
-	this.pages = pages;
-	this.status = status;
+class Book {
+	constructor(title, author, pages, status) {
+		this.id = crypto.randomUUID();
+		this.title = title;
+		this.author = author;
+		this.pages = pages;
+		this.status = status;
+	}
+
+	toggleReadStatus() {
+		this.status = !this.status;
+	}
 }
 
 function addBookToLibrary() {
@@ -182,7 +188,3 @@ function statusEvent() {
 		});
 	});
 }
-
-Book.prototype.toggleReadStatus = function () {
-	this.status = !this.status;
-};
